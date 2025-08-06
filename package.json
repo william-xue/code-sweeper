@@ -38,14 +38,15 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:cli && npm run build:plugins && vite build",
+    "build": "npm run build:rust && npm run build:cli && npm run build:plugins && vite build",
+    "build:rust": "cd rust-core && cargo build --release --target-dir target",
     "build:cli": "tsc -p tsconfig.cli.json",
     "build:plugins": "tsc -p tsconfig.plugins.json",
     "lint": "eslint .",
     "preview": "vite preview",
     "check": "tsc --noEmit",
     "test": "vitest",
-    "prepublishOnly": "npm run build:cli && npm run build:plugins"
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@babel/generator": "^7.23.0",

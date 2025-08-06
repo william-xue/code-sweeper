@@ -1,0 +1,16 @@
+[package]
+name = "rust-core"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+swc_common = "14.0.2"
+swc_ecma_parser = "22.0.3"
+swc_ecma_visit = "14.0.0"
+swc_ecma_ast = "14.0.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[[bin]]
+name = "code-sweeper-rust"
+path = "src/main.rs"
